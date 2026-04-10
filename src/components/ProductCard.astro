@@ -1,0 +1,87 @@
+---
+interface Props {
+  name: string;
+  weightRange: string;
+  description: string;
+}
+
+const { name, weightRange, description } = Astro.props;
+---
+
+<div class="product-card">
+  <div class="product-card__badge">{name}</div>
+  <div class="product-card__image">
+    <span class="product-card__placeholder">[Zdjęcie: Jaja klasy {name}]</span>
+  </div>
+  <div class="product-card__body">
+    <span class="product-card__weight">{weightRange}</span>
+    <p class="product-card__desc">{description}</p>
+  </div>
+</div>
+
+<style>
+  .product-card {
+    background-color: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .product-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .product-card__badge {
+    display: inline-block;
+    position: absolute;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text-inverse);
+    background-color: var(--color-primary);
+    padding: 0.25rem 1rem;
+    border-radius: var(--radius-full);
+    z-index: 1;
+  }
+
+  .product-card__image {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-primary-light) 100%);
+  }
+
+  .product-card__placeholder {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    font-style: italic;
+  }
+
+  .product-card__body {
+    padding: var(--space-md);
+  }
+
+  .product-card__weight {
+    display: block;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-card__desc {
+    font-size: var(--font-size-sm);
+  }
+
+  @supports (position: relative) {
+    .product-card {
+      position: relative;
+    }
+  }
+</style>

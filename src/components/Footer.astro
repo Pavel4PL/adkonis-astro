@@ -1,0 +1,145 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <a href="/" class="footer__logo">
+        <img
+          src="/images/logo-adkonis.jpg"
+          alt="Fermy Kur Adkonis"
+          width="160"
+          height="55"
+          class="footer__logo-img"
+        />
+      </a>
+      <p class="footer__tagline">
+        Największy producent jaj kurzych na Pomorzu. Zintegrowana produkcja od ziarna do jajka od 1971 roku.
+      </p>
+    </div>
+
+    <div class="footer__col">
+      <h4 class="footer__heading">Nawigacja</h4>
+      <ul class="footer__links">
+        <li><a href="/">Strona Główna</a></li>
+        <li><a href="/b2b">Oferta Hurtowa</a></li>
+        <li><a href="/produkty">Produkty</a></li>
+        <li><a href="/o-fermie">O Fermie</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4 class="footer__heading">Kontakt</h4>
+      <ul class="footer__contact">
+        <li>Fermy Kur Adkonis</li>
+        <li>Węglewo 252</li>
+        <li>77-200 Miastko</li>
+        <li class="footer__contact-gap">
+          <a href="tel:+48598572400">+48 59 857 24 00</a>
+        </li>
+        <li>
+          <a href="mailto:biuro@adkonis.pl">biuro@adkonis.pl</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>&copy; {currentYear} Fermy Kur Adkonis. Wszystkie prawa zastrzeżone.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    padding-top: var(--space-2xl);
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .footer__logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer__logo-img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .footer__tagline {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--font-size-sm);
+    max-width: 30ch;
+  }
+
+  .footer__heading {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-inverse);
+  }
+
+  .footer__links li {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer__links a {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--font-size-sm);
+    transition: color 0.2s ease;
+  }
+
+  .footer__links a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer__contact li {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--font-size-sm);
+    margin-bottom: 0.25rem;
+  }
+
+  .footer__contact-gap {
+    margin-top: 0.75rem;
+  }
+
+  .footer__contact a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s ease;
+  }
+
+  .footer__contact a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer__bottom {
+    margin-top: var(--space-2xl);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-block: var(--space-md);
+  }
+
+  .footer__bottom-inner p {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  @media (max-width: 768px) {
+    .footer__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+</style>

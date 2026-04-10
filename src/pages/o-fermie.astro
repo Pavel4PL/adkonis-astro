@@ -1,0 +1,252 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<Layout
+  title="O Fermie Adkonis — Historia od 1971 roku"
+  description="Poznaj historię Ferm Kur Adkonis — rodzinna tradycja od 1971 r., rozwój od małej fermy do największego producenta jaj na Pomorzu. Wartości, ludzie, misja."
+>
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="container about-hero__inner">
+      <div class="about-hero__content">
+        <span class="about-hero__badge">O Fermie</span>
+        <h1>Ponad pół wieku tradycji, jakości i&nbsp;zaufania</h1>
+        <p class="about-hero__subtitle">
+          Fermy Kur Adkonis to rodzinne przedsiębiorstwo, które od 1971 roku nieprzerwanie dostarcza jaja kurze najwyższej jakości. Nasza historia to opowieść o ciężkiej pracy, odwadze w podejmowaniu decyzji i szacunku do natury.
+        </p>
+      </div>
+      <div class="about-hero__image">
+        <ImagePlaceholder alt="Historyczne zdjęcie fermy Adkonis" aspectRatio="4 / 3" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline section">
+    <div class="container timeline__inner">
+      <div class="timeline__heading">
+        <SectionHeading
+          title="Nasza historia"
+          subtitle="Od małej fermy po największego producenta jaj na Pomorzu"
+        />
+      </div>
+      <div class="timeline__list">
+        <TimelineItem
+          year="1971"
+          title="Początki fermy"
+          description="Rodzina Adkonis zakłada małą fermę drobiu w Węglewie koło Miastka. Kilkaset kur, ręczne zbieranie jaj i dostawy do okolicznych sklepów — tak zaczęła się nasza historia."
+        />
+        <TimelineItem
+          year="1985"
+          title="Pierwszy poważny rozwój"
+          description="Budowa nowych kurników i zwiększenie stada do kilku tysięcy niosek. Ferma staje się rozpoznawalnym dostawcą jaj w powiecie bytowskim i miasteckim."
+        />
+        <TimelineItem
+          year="1995"
+          title="Modernizacja i mechanizacja"
+          description="Inwestycja w nowoczesne systemy klatkowe, automatyczny odbiór jaj i sortownicę. Produkcja rośnie, a jakość staje się jeszcze bardziej powtarzalna."
+        />
+        <TimelineItem
+          year="2003"
+          title="Własna mieszalnia pasz"
+          description="Uruchomienie własnej mieszalni pasz — kluczowy moment, który dał nam pełną kontrolę nad żywieniem stada i jakością produktu końcowego."
+        />
+        <TimelineItem
+          year="2010"
+          title="Rozbudowa floty transportowej"
+          description="Zakup pierwszych samochodów chłodniczych i uruchomienie regularnych tras dostaw. Rezygnacja z pośredników na rzecz bezpośredniej obsługi klientów."
+        />
+        <TimelineItem
+          year="2015"
+          title="Certyfikacje GMP+ i HACCP"
+          description="Uzyskanie certyfikatów potwierdzających najwyższe standardy produkcji i bezpieczeństwa żywności. Otwarcie drogi do współpracy z dużymi sieciami handlowymi."
+        />
+        <TimelineItem
+          year="2020"
+          title="240 tysięcy niosek"
+          description="Stado osiąga 240 000 niosek, czyniąc Adkonis największym producentem jaj kurzych na Pomorzu. Flota obsługuje 14 stałych tras dostaw w regionie."
+        />
+        <TimelineItem
+          year="Dziś"
+          title="Tradycja spotyka nowoczesność"
+          description="Kontynuujemy rodzinną tradycję, łącząc ją z najnowszymi technologiami produkcji i logistyki. Nasz cel to dalszy rozwój przy zachowaniu wartości, z którymi zaczynaliśmy."
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Wartości -->
+  <section class="values section">
+    <div class="container">
+      <SectionHeading
+        title="Wartości, które nas definiują"
+        subtitle="To nie slogany — to zasady, według których prowadzimy firmę każdego dnia"
+      />
+      <div class="values__grid">
+        <div class="values__card">
+          <div class="values__icon">👨‍👩‍👧‍👦</div>
+          <h3>Rodzina</h3>
+          <p>Ferma to rodzinny biznes prowadzony z pokolenia na pokolenie. Każda decyzja jest podejmowana z myślą o przyszłości — naszych dzieci i naszych klientów.</p>
+        </div>
+        <div class="values__card">
+          <div class="values__icon">⭐</div>
+          <h3>Jakość</h3>
+          <p>Nie idziemy na kompromisy. Własna mieszalnia pasz, codzienne kontrole i certyfikaty branżowe to dla nas minimum, nie cel sam w sobie.</p>
+        </div>
+        <div class="values__card">
+          <div class="values__icon">🌱</div>
+          <h3>Odpowiedzialność</h3>
+          <p>Szanujemy środowisko i dobrostan zwierząt. Inwestujemy w technologie, które zmniejszają nasz ślad ekologiczny i podnoszą standard hodowli.</p>
+        </div>
+        <div class="values__card">
+          <div class="values__icon">🤝</div>
+          <h3>Zaufanie</h3>
+          <p>Nasi klienci współpracują z nami od lat, bo wiedzą, czego się spodziewać. Terminowość, stała jakość i otwarta komunikacja to fundament każdej relacji.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zdjęcie z fermą -->
+  <section class="farm-photo section">
+    <div class="container">
+      <ImagePlaceholder alt="Panorama fermy Adkonis z lotu ptaka" aspectRatio="21 / 9" />
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-cta section">
+    <div class="container text-center">
+      <h2>Chcesz poznać nas bliżej?</h2>
+      <p class="about-cta__text">
+        Skontaktuj się z nami, odwiedź fermę lub po prostu zapytaj o cokolwiek, co Cię interesuje. Jesteśmy otwarci na rozmowę.
+      </p>
+      <div class="about-cta__actions">
+        <a href="/b2b#kontakt" class="btn btn-primary">Napisz do nas</a>
+        <a href="/produkty" class="btn btn-outline">Zobacz produkty</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .about-hero {
+    padding-top: calc(var(--space-section) + var(--space-lg));
+    padding-bottom: var(--space-section);
+    background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-bg) 100%);
+  }
+
+  .about-hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .about-hero__badge {
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--color-bg-white);
+    padding: 0.375rem 1rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-md);
+    border: 1px solid var(--color-primary-light);
+  }
+
+  .about-hero__subtitle {
+    font-size: var(--font-size-lg);
+    margin-top: var(--space-md);
+    max-width: 50ch;
+  }
+
+  /* Timeline */
+  .timeline__inner {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
+  /* Values */
+  .values {
+    background-color: var(--color-bg-white);
+  }
+
+  .values__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .values__card {
+    text-align: center;
+    padding: var(--space-lg);
+  }
+
+  .values__icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .values__card h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .values__card p {
+    font-size: var(--font-size-sm);
+    margin-inline: auto;
+  }
+
+  /* CTA */
+  .about-cta {
+    background-color: var(--color-primary-light);
+  }
+
+  .about-cta h2 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .about-cta__text {
+    font-size: var(--font-size-lg);
+    margin-inline: auto;
+    margin-bottom: var(--space-lg);
+  }
+
+  .about-cta__actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .values__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-hero__inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .about-hero__subtitle {
+      margin-inline: auto;
+    }
+
+    .about-hero__image {
+      order: -1;
+    }
+
+    .values__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

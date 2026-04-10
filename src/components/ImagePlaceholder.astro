@@ -1,0 +1,32 @@
+---
+interface Props {
+  alt: string;
+  aspectRatio?: string;
+}
+
+const { alt, aspectRatio = '16 / 9' } = Astro.props;
+---
+
+<div class="placeholder" style={`aspect-ratio: ${aspectRatio};`}>
+  <span class="placeholder__label">[Zdjęcie: {alt}]</span>
+</div>
+
+<style>
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-primary-light) 100%);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    overflow: hidden;
+  }
+
+  .placeholder__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    font-style: italic;
+    text-align: center;
+  }
+</style>

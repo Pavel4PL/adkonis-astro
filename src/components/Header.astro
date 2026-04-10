@@ -1,0 +1,184 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Strona Główna' },
+  { href: '/b2b', label: 'Oferta Hurtowa' },
+  { href: '/produkty', label: 'Produkty' },
+  { href: '/o-fermie', label: 'O Fermie' },
+];
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__logo">
+      <img
+        src="/images/logo-adkonis.jpg"
+        alt="Fermy Kur Adkonis"
+        width="140"
+        height="48"
+        class="header__logo-img"
+      />
+    </a>
+
+    <button class="header__toggle" aria-label="Otwórz menu" aria-expanded="false">
+      <span class="header__toggle-bar"></span>
+      <span class="header__toggle-bar"></span>
+      <span class="header__toggle-bar"></span>
+    </button>
+
+    <nav class="header__nav">
+      <ul class="header__nav-list">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={['header__nav-link', { 'header__nav-link--active': currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) }]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/b2b#kontakt" class="btn btn-accent header__cta">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.header__toggle');
+  const nav = document.querySelector('.header__nav');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = nav?.hasAttribute('data-open');
+    if (isOpen) {
+      nav?.removeAttribute('data-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    } else {
+      nav?.setAttribute('data-open', '');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    height: var(--header-height);
+    padding-block: 0.25rem;
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .header__logo-img {
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .header__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.5rem;
+  }
+
+  .header__toggle-bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    transition: transform 0.2s ease;
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .header__nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .header__nav-link {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-light);
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .header__nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .header__nav-link--active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+
+  .header__cta {
+    padding: 0.625rem 1.5rem;
+    font-size: var(--font-size-sm);
+  }
+
+  @media (max-width: 768px) {
+    .header__toggle {
+      display: flex;
+    }
+
+    .header__nav {
+      display: none;
+      position: absolute;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background-color: var(--color-bg-white);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header__nav[data-open] {
+      display: flex;
+    }
+
+    .header__nav-list {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .header__nav-link {
+      display: block;
+      padding: 0.75rem 0;
+      font-size: var(--font-size-base);
+    }
+
+    .header__cta {
+      width: 100%;
+      text-align: center;
+      margin-top: var(--space-sm);
+    }
+  }
+</style>
