@@ -20,7 +20,7 @@ import SectionHeading from '../components/SectionHeading.astro';
         </p>
       </div>
       <div class="products-hero__image">
-        <ImagePlaceholder alt="Asortyment jaj kurzych Adkonis" aspectRatio="4 / 3" />
+        <img src="/images/asortyment.jpg" alt="Asortyment jaj kurzych Adkonis" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
       </div>
     </div>
   </section>
@@ -53,6 +53,24 @@ import SectionHeading from '../components/SectionHeading.astro';
           weightRange="powyżej 73 g"
           description="Klasa premium o najwyższej wadze. Doskonałe do gastronomii, produkcji makaronów i wyrobów cukierniczych na dużą skalę."
         />
+      </div>
+    </div>
+  </section>
+
+  <!-- Jakość i Żółtko -->
+  <section class="quality section">
+    <div class="container quality__inner">
+      <div class="quality__image">
+        <img src="/images/zoltko.jpg" alt="Złociste żółtko świeżego jajka Adkonis" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+      </div>
+      <div class="quality__content">
+        <h2>Wyjątkowy kolor i smak</h2>
+        <p>
+          Sekretem naszych jaj jest odpowiednio zbilansowana pasza. Dzięki zawartości kukurydzy i naturalnych barwników roślinnych nasze żółtka zyskują głęboki, <b>złocisto-pomarańczowy kolor</b>, tak pożądany przez mistrzów cukiernictwa i szefów kuchni.
+        </p>
+        <p>
+          To nie tylko estetyka — to przede wszystkim gwarancja zdrowego i pełnowartościowego śniadania każdego dnia.
+        </p>
       </div>
     </div>
   </section>
@@ -102,7 +120,7 @@ import SectionHeading from '../components/SectionHeading.astro';
         </p>
       </div>
       <div class="ethics__image">
-        <ImagePlaceholder alt="Nowoczesny kurnik z systemem monitoringu" aspectRatio="4 / 3" />
+        <img src="/images/kurnik.jpg" alt="Nowoczesny kurnik z systemem monitoringu" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
       </div>
     </div>
   </section>
@@ -195,6 +213,31 @@ import SectionHeading from '../components/SectionHeading.astro';
     margin-inline: auto;
   }
 
+  /* Quality */
+  .quality {
+    background-color: var(--color-bg-white);
+  }
+
+  .quality__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .quality__content h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .quality__content p {
+    margin-bottom: var(--space-sm);
+    max-width: 55ch;
+  }
+
+  .quality__content b {
+    color: var(--color-primary);
+  }
+
   /* Ethics */
   .ethics {
     background-color: var(--color-bg-white);
@@ -264,7 +307,8 @@ import SectionHeading from '../components/SectionHeading.astro';
       grid-template-columns: 1fr;
     }
 
-    .ethics__inner {
+    .ethics__inner,
+    .quality__inner {
       grid-template-columns: 1fr;
     }
   }
