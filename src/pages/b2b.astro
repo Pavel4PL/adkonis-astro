@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ContactForm from '../components/ContactForm.astro';
+import magazyn from '../assets/images/magazyn.jpg';
+import flotaB2b from '../assets/images/flota-b2b.jpg';
 ---
 
 <Layout
@@ -21,7 +23,14 @@ import ContactForm from '../components/ContactForm.astro';
         <a href="#kontakt" class="btn btn-accent">Zapytaj o współpracę</a>
       </div>
       <div class="b2b-hero__image">
-        <img src="/images/magazyn.jpg" alt="Pakowanie jaj na palety w magazynie Adkonis" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+        <Image
+          src={magazyn}
+          alt="Pakowanie jaj na palety w magazynie Adkonis"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="eager"
+          class="img-card"
+        />
       </div>
     </div>
   </section>
@@ -62,7 +71,14 @@ import ContactForm from '../components/ContactForm.astro';
   <section class="logistics section">
     <div class="container logistics__inner">
       <div class="logistics__image">
-        <img src="/images/flota-b2b.jpg" alt="Nowoczesna flota transportowa Adkonis" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+        <Image
+          src={flotaB2b}
+          alt="Nowoczesna flota transportowa Adkonis"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+          class="img-card"
+        />
       </div>
       <div class="logistics__content">
         <h2>Logistyka, która działa</h2>

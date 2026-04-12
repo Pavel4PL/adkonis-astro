@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import TimelineItem from '../components/TimelineItem.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import historia from '../assets/images/historia.jpg';
+import panoramaFermy from '../assets/images/panorama-fermy.jpg';
 ---
 
 <Layout
@@ -20,7 +22,14 @@ import SectionHeading from '../components/SectionHeading.astro';
         </p>
       </div>
       <div class="about-hero__image">
-        <img src="/images/historia.jpg" alt="Historyczne zdjęcie fermy Adkonis" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+        <Image
+          src={historia}
+          alt="Historyczne zdjęcie fermy Adkonis"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="eager"
+          class="img-card"
+        />
       </div>
     </div>
   </section>
@@ -114,7 +123,14 @@ import SectionHeading from '../components/SectionHeading.astro';
   <!-- Zdjęcie z fermą -->
   <section class="farm-photo section">
     <div class="container">
-      <img src="/images/panorama-fermy.jpg" alt="Panorama fermy Adkonis z lotu ptaka" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-lg);" />
+      <Image
+        src={panoramaFermy}
+        alt="Panorama fermy Adkonis z lotu ptaka"
+        widths={[600, 1200, 1800]}
+        sizes="100vw"
+        loading="lazy"
+        class="img-card img-card--hero"
+      />
     </div>
   </section>
 

@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import ProductCard from '../components/ProductCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import asortyment from '../assets/images/asortyment.jpg';
+import zoltko from '../assets/images/zoltko.jpg';
+import kurnik from '../assets/images/kurnik.jpg';
 ---
 
 <Layout
@@ -20,7 +23,14 @@ import SectionHeading from '../components/SectionHeading.astro';
         </p>
       </div>
       <div class="products-hero__image">
-        <img src="/images/asortyment.jpg" alt="Asortyment jaj kurzych Adkonis" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+        <Image
+          src={asortyment}
+          alt="Asortyment jaj kurzych Adkonis"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="eager"
+          class="img-card"
+        />
       </div>
     </div>
   </section>
@@ -61,7 +71,14 @@ import SectionHeading from '../components/SectionHeading.astro';
   <section class="quality section">
     <div class="container quality__inner">
       <div class="quality__image">
-        <img src="/images/zoltko.jpg" alt="Złociste żółtko świeżego jajka Adkonis" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+        <Image
+          src={zoltko}
+          alt="Złociste żółtko świeżego jajka Adkonis"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+          class="img-card"
+        />
       </div>
       <div class="quality__content">
         <h2>Wyjątkowy kolor i smak</h2>
@@ -120,7 +137,14 @@ import SectionHeading from '../components/SectionHeading.astro';
         </p>
       </div>
       <div class="ethics__image">
-        <img src="/images/kurnik.jpg" alt="Nowoczesny kurnik z systemem monitoringu" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+        <Image
+          src={kurnik}
+          alt="Nowoczesny kurnik z systemem monitoringu"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+          class="img-card"
+        />
       </div>
     </div>
   </section>

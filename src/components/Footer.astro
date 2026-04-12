@@ -48,6 +48,7 @@ const currentYear = new Date().getFullYear();
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
       <p>&copy; {currentYear} Fermy Kur Adkonis. Wszystkie prawa zastrzeżone.</p>
+      <a href="/polityka-prywatnosci" class="footer__privacy">Polityka Prywatności</a>
     </div>
   </div>
 </footer>
@@ -80,7 +81,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer__tagline {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.95);
     font-size: var(--font-size-sm);
     max-width: 30ch;
   }
@@ -97,7 +98,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer__links a {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.95);
     font-size: var(--font-size-sm);
     transition: color 0.2s ease;
   }
@@ -107,7 +108,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer__contact li {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.95);
     font-size: var(--font-size-sm);
     margin-bottom: 0.25rem;
   }
@@ -117,7 +118,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer__contact a {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.95);
     transition: color 0.2s ease;
   }
 
@@ -131,9 +132,29 @@ const currentYear = new Date().getFullYear();
     padding-block: var(--space-md);
   }
 
+  .footer__bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
   .footer__bottom-inner p {
     font-size: var(--font-size-sm);
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+  }
+
+  .footer__privacy {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+  }
+
+  .footer__privacy:hover {
+    color: var(--color-accent);
   }
 
   @media (max-width: 768px) {

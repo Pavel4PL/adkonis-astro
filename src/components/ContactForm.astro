@@ -1,46 +1,152 @@
 ---
+// Formspree endpoint — replace FORM_ID after signup at https://formspree.io
+// Form will submit via AJAX with graceful fallback to native submission
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
 ---
 
-<form class="contact-form" action="#" method="POST" id="kontakt">
+<form
+  class="contact-form"
+  action={FORMSPREE_ENDPOINT}
+  method="POST"
+  id="contact-form"
+  data-endpoint={FORMSPREE_ENDPOINT}
+>
   <div class="contact-form__grid">
     <div class="contact-form__field">
-      <label for="firma">Nazwa firmy</label>
-      <input type="text" id="firma" name="firma" placeholder="Np. Piekarnia Złoty Kłos" required />
+      <label for="firma">
+        Nazwa firmy <span class="contact-form__required" aria-hidden="true">*</span>
+        <span class="visually-hidden">wymagane</span>
+      </label>
+      <input
+        type="text"
+        id="firma"
+        name="firma"
+        placeholder="Np. Piekarnia Złoty Kłos"
+        required
+        aria-required="true"
+      />
     </div>
 
     <div class="contact-form__field">
-      <label for="imie">Imię i nazwisko</label>
-      <input type="text" id="imie" name="imie" placeholder="Jan Kowalski" required />
+      <label for="imie">
+        Imię i nazwisko <span class="contact-form__required" aria-hidden="true">*</span>
+        <span class="visually-hidden">wymagane</span>
+      </label>
+      <input
+        type="text"
+        id="imie"
+        name="imie"
+        placeholder="Jan Kowalski"
+        required
+        aria-required="true"
+      />
     </div>
 
     <div class="contact-form__field">
-      <label for="email">Adres e-mail</label>
-      <input type="email" id="email" name="email" placeholder="jan@firma.pl" required />
+      <label for="email">
+        Adres e-mail <span class="contact-form__required" aria-hidden="true">*</span>
+        <span class="visually-hidden">wymagane</span>
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="jan@firma.pl"
+        required
+        aria-required="true"
+      />
     </div>
 
     <div class="contact-form__field">
       <label for="telefon">Numer telefonu</label>
-      <input type="tel" id="telefon" name="telefon" placeholder="+48 600 000 000" />
+      <input
+        type="tel"
+        id="telefon"
+        name="telefon"
+        placeholder="+48 600 000 000"
+      />
     </div>
   </div>
 
   <div class="contact-form__field contact-form__field--full">
-    <label for="wiadomosc">Wiadomość</label>
-    <textarea id="wiadomosc" name="wiadomosc" rows="5" placeholder="Opisz swoje zapotrzebowanie — ilości, częstotliwość dostaw, preferowane klasy wagowe..." required></textarea>
+    <label for="wiadomosc">
+      Wiadomość <span class="contact-form__required" aria-hidden="true">*</span>
+      <span class="visually-hidden">wymagane</span>
+    </label>
+    <textarea
+      id="wiadomosc"
+      name="wiadomosc"
+      rows="5"
+      placeholder="Opisz swoje zapotrzebowanie — ilości, częstotliwość dostaw, preferowane klasy wagowe..."
+      required
+      aria-required="true"
+    ></textarea>
   </div>
 
   <div class="contact-form__checkbox">
-    <input type="checkbox" id="rodo" name="rodo" required />
+    <input
+      type="checkbox"
+      id="rodo"
+      name="rodo"
+      required
+      aria-required="true"
+    />
     <label for="rodo">
-      Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania, zgodnie z
-      <a href="#" target="_blank">Polityką Prywatności</a>.
+      Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania,
+      zgodnie z <a href="/polityka-prywatnosci">Polityką Prywatności</a>.
+      <span class="contact-form__required" aria-hidden="true">*</span>
     </label>
   </div>
+
+  <div class="contact-form__status" role="status" aria-live="polite" id="form-status"></div>
 
   <button type="submit" class="btn btn-accent contact-form__submit">
     Wyślij zapytanie
   </button>
 </form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  if (form && status) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const endpoint = form.dataset.endpoint;
+
+      if (!endpoint || endpoint.includes('YOUR_FORM_ID')) {
+        status.textContent = 'Formularz jeszcze nie jest skonfigurowany. Zadzwoń: +48 59 857 24 00';
+        status.className = 'contact-form__status contact-form__status--error';
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wysyłanie...';
+      status.textContent = '';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          window.location.href = '/dziekujemy';
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (err) {
+        status.textContent = 'Wystąpił błąd. Spróbuj ponownie lub zadzwoń: +48 59 857 24 00';
+        status.className = 'contact-form__status contact-form__status--error';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Wyślij zapytanie';
+      }
+    });
+  }
+</script>
 
 <style>
   .contact-form {
@@ -72,6 +178,11 @@
     font-size: var(--font-size-sm);
     font-weight: 600;
     color: var(--color-text);
+  }
+
+  .contact-form__required {
+    color: var(--color-accent-text);
+    font-weight: 700;
   }
 
   .contact-form__field input,
@@ -123,10 +234,29 @@
     text-decoration: underline;
   }
 
+  .contact-form__status {
+    min-height: 1.5rem;
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  .contact-form__status--error {
+    color: #B91C1C;
+    padding: 0.75rem 1rem;
+    background-color: #FEE2E2;
+    border-radius: var(--radius-md);
+  }
+
   .contact-form__submit {
     width: 100%;
     padding: 1rem;
     font-size: var(--font-size-lg);
+  }
+
+  .contact-form__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   @media (max-width: 768px) {

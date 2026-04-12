@@ -1,17 +1,39 @@
 ---
+import { Image } from 'astro:assets';
+import klasaS from '../assets/images/klasa-s.jpg';
+import klasaM from '../assets/images/klasa-m.jpg';
+import klasaL from '../assets/images/klasa-l.jpg';
+import klasaXL from '../assets/images/klasa-xl.jpg';
+
 interface Props {
-  name: string;
+  name: 'S' | 'M' | 'L' | 'XL';
   weightRange: string;
   description: string;
 }
 
 const { name, weightRange, description } = Astro.props;
+
+const imageMap = {
+  S: klasaS,
+  M: klasaM,
+  L: klasaL,
+  XL: klasaXL,
+};
+
+const image = imageMap[name];
 ---
 
 <div class="product-card">
   <div class="product-card__badge">{name}</div>
   <div class="product-card__image">
-    <img src={`/images/klasa-${name.toLowerCase()}.jpg`} alt={`Jaja kurze klasy ${name}`} class="product-card__img" />
+    <Image
+      src={image}
+      alt={`Jaja kurze klasy ${name}`}
+      widths={[300, 600]}
+      sizes="(max-width: 768px) 100vw, 25vw"
+      loading="lazy"
+      class="product-card__img"
+    />
   </div>
   <div class="product-card__body">
     <span class="product-card__weight">{weightRange}</span>

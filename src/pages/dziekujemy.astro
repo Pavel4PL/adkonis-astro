@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Dziękujemy za kontakt — Fermy Kur Adkonis"
+  description="Dziękujemy za zapytanie. Skontaktujemy się z Tobą w ciągu 24 godzin roboczych."
+>
+  <section class="thankyou section">
+    <div class="container thankyou__inner">
+      <div class="thankyou__icon" aria-hidden="true">✓</div>
+      <h1 class="thankyou__title">Dziękujemy za zapytanie</h1>
+      <p class="thankyou__text">
+        Twoja wiadomość dotarła do nas. Nasz dział handlowy skontaktuje się z Tobą w ciągu
+        <strong>24 godzin roboczych</strong>, aby omówić szczegóły współpracy i przygotować
+        indywidualną ofertę.
+      </p>
+      <p class="thankyou__text">
+        Jeśli sprawa jest pilna, zadzwoń bezpośrednio:
+      </p>
+      <div class="thankyou__contact">
+        <a href="tel:+48598572400" class="thankyou__phone">+48 59 857 24 00</a>
+        <span class="thankyou__sep" aria-hidden="true">·</span>
+        <a href="mailto:biuro@adkonis.pl">biuro@adkonis.pl</a>
+      </div>
+
+      <div class="thankyou__actions">
+        <a href="/" class="btn btn-primary">Powrót na stronę główną</a>
+        <a href="/produkty" class="btn btn-outline">Zobacz nasze produkty</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .thankyou {
+    padding-top: calc(var(--space-section) + var(--space-lg));
+    padding-bottom: var(--space-section);
+    background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-bg) 100%);
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  .thankyou__inner {
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .thankyou__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .thankyou__title {
+    margin-bottom: var(--space-md);
+  }
+
+  .thankyou__text {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-md);
+    margin-inline: auto;
+  }
+
+  .thankyou__contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+  }
+
+  .thankyou__contact a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .thankyou__sep {
+    color: var(--color-text-light);
+  }
+
+  .thankyou__actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

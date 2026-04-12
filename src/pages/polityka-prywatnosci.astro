@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const lastUpdated = '11 kwietnia 2026';
+---
+
+<Layout
+  title="Polityka Prywatności — Fermy Kur Adkonis"
+  description="Polityka prywatności i informacja o przetwarzaniu danych osobowych przez Fermy Kur Adkonis zgodnie z RODO."
+>
+  <section class="privacy section">
+    <div class="container privacy__inner">
+      <h1>Polityka Prywatności</h1>
+      <p class="privacy__meta">Ostatnia aktualizacja: {lastUpdated}</p>
+
+      <h2>1. Administrator danych osobowych</h2>
+      <p>
+        Administratorem Twoich danych osobowych jest <strong>Fermy Kur Adkonis</strong>
+        z siedzibą w Węglewie 252, 77-200 Miastko. Kontakt z administratorem:
+        <a href="mailto:biuro@adkonis.pl">biuro@adkonis.pl</a>,
+        telefon <a href="tel:+48598572400">+48 59 857 24 00</a>.
+      </p>
+
+      <h2>2. Cel i podstawa przetwarzania</h2>
+      <p>
+        Dane osobowe przekazane przez formularz kontaktowy są przetwarzane wyłącznie w celu:
+      </p>
+      <ul class="privacy__list">
+        <li>odpowiedzi na Twoje zapytanie handlowe,</li>
+        <li>przygotowania i przesłania indywidualnej oferty współpracy,</li>
+        <li>nawiązania kontaktu telefonicznego lub mailowego w sprawie wysłanego zapytania.</li>
+      </ul>
+      <p>
+        Podstawą prawną przetwarzania jest art. 6 ust. 1 lit. a i f RODO (zgoda osoby oraz
+        prawnie uzasadniony interes administratora).
+      </p>
+
+      <h2>3. Zakres zbieranych danych</h2>
+      <p>
+        Poprzez formularz kontaktowy zbieramy: nazwę firmy, imię i nazwisko,
+        adres e-mail, numer telefonu (opcjonalnie) oraz treść wiadomości.
+        Podanie danych jest dobrowolne, ale niezbędne do obsługi zapytania.
+      </p>
+
+      <h2>4. Okres przechowywania danych</h2>
+      <p>
+        Dane przechowujemy przez okres niezbędny do obsługi zapytania i ewentualnej
+        dalszej współpracy, nie dłużej jednak niż przez 3 lata od ostatniego kontaktu,
+        chyba że przepisy prawa wymagają dłuższego okresu przechowywania.
+      </p>
+
+      <h2>5. Twoje prawa</h2>
+      <p>Masz prawo do:</p>
+      <ul class="privacy__list">
+        <li>dostępu do swoich danych osobowych,</li>
+        <li>sprostowania (poprawienia) danych,</li>
+        <li>usunięcia danych („prawo do bycia zapomnianym"),</li>
+        <li>ograniczenia przetwarzania,</li>
+        <li>przenoszenia danych,</li>
+        <li>wniesienia sprzeciwu wobec przetwarzania,</li>
+        <li>wycofania zgody w dowolnym momencie,</li>
+        <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych.</li>
+      </ul>
+
+      <h2>6. Odbiorcy danych</h2>
+      <p>
+        Twoje dane nie są udostępniane podmiotom trzecim w celach marketingowych.
+        Dane mogą być przekazywane podmiotom świadczącym usługi techniczne
+        (hosting, obsługa formularza, poczta elektroniczna) na podstawie umów powierzenia.
+      </p>
+
+      <h2>7. Pliki cookies</h2>
+      <p>
+        Strona używa wyłącznie niezbędnych plików cookies do prawidłowego działania.
+        Nie stosujemy plików cookies śledzących ani reklamowych.
+      </p>
+
+      <h2>8. Zmiany Polityki Prywatności</h2>
+      <p>
+        Zastrzegamy sobie prawo do wprowadzania zmian w niniejszej Polityce Prywatności.
+        Aktualna wersja zawsze dostępna jest pod tym adresem.
+      </p>
+
+      <h2>9. Kontakt w sprawach prywatności</h2>
+      <p>
+        W sprawach dotyczących ochrony danych osobowych skontaktuj się z nami:
+        <a href="mailto:biuro@adkonis.pl">biuro@adkonis.pl</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .privacy {
+    padding-top: calc(var(--space-section) + var(--space-lg));
+    background-color: var(--color-bg-white);
+  }
+
+  .privacy__inner {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
+  .privacy__inner h1 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .privacy__meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin-bottom: var(--space-xl);
+  }
+
+  .privacy__inner h2 {
+    font-size: var(--font-size-xl);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .privacy__inner p {
+    margin-bottom: var(--space-sm);
+    max-width: none;
+  }
+
+  .privacy__inner a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .privacy__list {
+    margin: var(--space-sm) 0 var(--space-md) var(--space-md);
+    padding-left: var(--space-sm);
+  }
+
+  .privacy__list li {
+    list-style: disc;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+  }
+</style>

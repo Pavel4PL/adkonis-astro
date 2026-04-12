@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import StatCard from '../components/StatCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import heroFarm from '../assets/images/hero-farm.jpg';
+import rodzina from '../assets/images/rodzina.jpg';
 ---
 
 <Layout
@@ -26,13 +28,13 @@ import SectionHeading from '../components/SectionHeading.astro';
         </div>
       </div>
       <div class="hero__image">
-        <img
-          src="/images/hero-farm.jpg"
+        <Image
+          src={heroFarm}
           alt="Panorama nowoczesnej fermy z jajami kurzymi na tle zielonych pastwisk"
-          width="800"
-          height="600"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
           loading="eager"
-          class="hero__img"
+          class="img-card"
         />
       </div>
     </div>
@@ -66,7 +68,14 @@ import SectionHeading from '../components/SectionHeading.astro';
         <a href="/o-fermie" class="btn btn-outline about-brief__link">Poznaj naszą historię</a>
       </div>
       <div class="about-brief__image">
-        <img src="/images/rodzina.jpg" alt="Rodzina Adkonis na tle fermy" style="width: 100%; height: auto; border-radius: var(--radius-xl); object-fit: cover; box-shadow: var(--shadow-md);" />
+        <Image
+          src={rodzina}
+          alt="Rodzina Adkonis na tle fermy"
+          widths={[400, 600, 800]}
+          sizes="(max-width: 768px) 100vw, 40vw"
+          loading="lazy"
+          class="img-card"
+        />
       </div>
     </div>
   </section>
@@ -137,14 +146,6 @@ import SectionHeading from '../components/SectionHeading.astro';
     display: flex;
     gap: var(--space-sm);
     flex-wrap: wrap;
-  }
-
-  .hero__img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
-    object-fit: cover;
   }
 
   /* Stats */
