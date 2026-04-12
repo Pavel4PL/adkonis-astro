@@ -11,12 +11,12 @@ const navLinks = [
 
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="header__logo">
+    <a href="/" class="header__logo" aria-label="Strona główna — Fermy Kur Adkonis">
       <img
-        src="/images/logo-adkonis.jpg"
+        src="/images/logo-adkonis-v2.png"
         alt="Fermy Kur Adkonis"
-        width="140"
-        height="48"
+        width="160"
+        height="56"
         class="header__logo-img"
       />
     </a>
@@ -117,19 +117,15 @@ const navLinks = [
   .header__logo {
     display: flex;
     align-items: center;
-    padding: 6px 10px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-primary);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease;
   }
 
   .header__logo:hover {
     transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
   }
 
   .header__logo-img {
-    height: 48px;
+    height: 56px;
     width: auto;
     object-fit: contain;
     display: block;
