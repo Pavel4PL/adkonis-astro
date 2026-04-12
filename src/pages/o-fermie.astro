@@ -343,10 +343,21 @@ const breadcrumbs = [
   }
 
   @media (max-width: 768px) {
-    .about-hero__inner,
+    .about-hero {
+      padding-top: calc(var(--space-section) + var(--space-sm));
+      padding-bottom: var(--space-lg);
+    }
+
+    .about-hero__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
     .new-hq__inner {
       grid-template-columns: 1fr;
-      text-align: center;
+      gap: var(--space-md);
+      text-align: left;
     }
 
     .about-hero__subtitle {
@@ -354,6 +365,10 @@ const breadcrumbs = [
     }
 
     .about-hero__image {
+      order: -1;
+    }
+
+    .new-hq__image {
       order: -1;
     }
 
