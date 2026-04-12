@@ -21,14 +21,14 @@ const breadcrumbs = [
   <!-- Hero -->
   <section class="about-hero">
     <div class="container about-hero__inner">
-      <div class="about-hero__content">
+      <div class="about-hero__content reveal reveal--left">
         <span class="about-hero__badge">O Fermie</span>
         <h1>Ponad pół wieku tradycji, jakości i&nbsp;zaufania</h1>
         <p class="about-hero__subtitle">
           Fermy Kur Adkonis to rodzinne przedsiębiorstwo, które od 1971 roku nieprzerwanie dostarcza jaja kurze najwyższej jakości. Nasza historia to opowieść o ciężkiej pracy, odwadze w podejmowaniu decyzji i szacunku do natury.
         </p>
       </div>
-      <div class="about-hero__image">
+      <div class="about-hero__image reveal reveal--right">
         <Image
           src={historia}
           alt="Historyczne zdjęcie fermy Adkonis"
@@ -51,46 +51,62 @@ const breadcrumbs = [
         />
       </div>
       <div class="timeline__list">
-        <TimelineItem
-          year="1971"
-          title="Początki fermy"
-          description="Rodzina Adkonis zakłada małą fermę drobiu w Węglewie koło Miastka. Kilkaset kur, ręczne zbieranie jaj i dostawy do okolicznych sklepów — tak zaczęła się nasza historia."
-        />
-        <TimelineItem
-          year="1985"
-          title="Pierwszy poważny rozwój"
-          description="Budowa nowych kurników i zwiększenie stada do kilku tysięcy niosek. Ferma staje się rozpoznawalnym dostawcą jaj w powiecie bytowskim i miasteckim."
-        />
-        <TimelineItem
-          year="1995"
-          title="Modernizacja i mechanizacja"
-          description="Inwestycja w nowoczesne systemy klatkowe, automatyczny odbiór jaj i sortownicę. Produkcja rośnie, a jakość staje się jeszcze bardziej powtarzalna."
-        />
-        <TimelineItem
-          year="2003"
-          title="Własna mieszalnia pasz"
-          description="Uruchomienie własnej mieszalni pasz — kluczowy moment, który dał nam pełną kontrolę nad żywieniem stada i jakością produktu końcowego."
-        />
-        <TimelineItem
-          year="2010"
-          title="Rozbudowa floty transportowej"
-          description="Zakup pierwszych samochodów chłodniczych i uruchomienie regularnych tras dostaw. Rezygnacja z pośredników na rzecz bezpośredniej obsługi klientów."
-        />
-        <TimelineItem
-          year="2015"
-          title="Certyfikacje GMP+ i HACCP"
-          description="Uzyskanie certyfikatów potwierdzających najwyższe standardy produkcji i bezpieczeństwa żywności. Otwarcie drogi do współpracy z dużymi sieciami handlowymi."
-        />
-        <TimelineItem
-          year="2020"
-          title="240 tysięcy niosek"
-          description="Stado osiąga 240 000 niosek, czyniąc Adkonis największym producentem jaj kurzych na Pomorzu. Flota obsługuje 14 stałych tras dostaw w regionie."
-        />
-        <TimelineItem
-          year="Dziś"
-          title="Tradycja spotyka nowoczesność"
-          description="Kontynuujemy rodzinną tradycję, łącząc ją z najnowszymi technologiami produkcji i logistyki. Nasz cel to dalszy rozwój przy zachowaniu wartości, z którymi zaczynaliśmy."
-        />
+        <div class="reveal reveal--left reveal--delay-1">
+          <TimelineItem
+            year="1971"
+            title="Początki fermy"
+            description="Rodzina Adkonis zakłada małą fermę drobiu w Węglewie koło Miastka. Kilkaset kur, ręczne zbieranie jaj i dostawy do okolicznych sklepów — tak zaczęła się nasza historia."
+          />
+        </div>
+        <div class="reveal reveal--left reveal--delay-2">
+          <TimelineItem
+            year="1985"
+            title="Pierwszy poważny rozwój"
+            description="Budowa nowych kurników i zwiększenie stada do kilku tysięcy niosek. Ferma staje się rozpoznawalnym dostawcą jaj w powiecie bytowskim i miasteckim."
+          />
+        </div>
+        <div class="reveal reveal--left reveal--delay-3">
+          <TimelineItem
+            year="1995"
+            title="Modernizacja i mechanizacja"
+            description="Inwestycja w nowoczesne systemy klatkowe, automatyczny odbiór jaj i sortownicę. Produkcja rośnie, a jakość staje się jeszcze bardziej powtarzalna."
+          />
+        </div>
+        <div class="reveal reveal--left reveal--delay-4">
+          <TimelineItem
+            year="2003"
+            title="Własna mieszalnia pasz"
+            description="Uruchomienie własnej mieszalni pasz — kluczowy moment, który dał nam pełną kontrolę nad żywieniem stada i jakością produktu końcowego."
+          />
+        </div>
+        <div class="reveal reveal--left reveal--delay-1">
+          <TimelineItem
+            year="2010"
+            title="Rozbudowa floty transportowej"
+            description="Zakup pierwszych samochodów chłodniczych i uruchomienie regularnych tras dostaw. Rezygnacja z pośredników na rzecz bezpośredniej obsługi klientów."
+          />
+        </div>
+        <div class="reveal reveal--left reveal--delay-2">
+          <TimelineItem
+            year="2015"
+            title="Certyfikacje GMP+ i HACCP"
+            description="Uzyskanie certyfikatów potwierdzających najwyższe standardy produkcji i bezpieczeństwa żywności. Otwarcie drogi do współpracy z dużymi sieciami handlowymi."
+          />
+        </div>
+        <div class="reveal reveal--left reveal--delay-3">
+          <TimelineItem
+            year="2020"
+            title="240 tysięcy niosek"
+            description="Stado osiąga 240 000 niosek, czyniąc Adkonis największym producentem jaj kurzych na Pomorzu. Flota obsługuje 14 stałych tras dostaw w regionie."
+          />
+        </div>
+        <div class="reveal reveal--left reveal--delay-4">
+          <TimelineItem
+            year="Dziś"
+            title="Tradycja spotyka nowoczesność"
+            description="Kontynuujemy rodzinną tradycję, łącząc ją z najnowszymi technologiami produkcji i logistyki. Nasz cel to dalszy rozwój przy zachowaniu wartości, z którymi zaczynaliśmy."
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -103,22 +119,22 @@ const breadcrumbs = [
         subtitle="To nie slogany — to zasady, według których prowadzimy firmę każdego dnia"
       />
       <div class="values__grid">
-        <div class="values__card">
+        <div class="values__card reveal reveal--delay-1">
           <div class="values__icon"><Icon name="family" size={36} /></div>
           <h3>Rodzina</h3>
           <p>Ferma to rodzinny biznes prowadzony z pokolenia na pokolenie. Każda decyzja jest podejmowana z myślą o przyszłości — naszych dzieci i naszych klientów.</p>
         </div>
-        <div class="values__card">
+        <div class="values__card reveal reveal--delay-2">
           <div class="values__icon"><Icon name="star" size={36} /></div>
           <h3>Jakość</h3>
           <p>Nie idziemy na kompromisy. Własna mieszalnia pasz, codzienne kontrole i certyfikaty branżowe to dla nas minimum, nie cel sam w sobie.</p>
         </div>
-        <div class="values__card">
+        <div class="values__card reveal reveal--delay-3">
           <div class="values__icon"><Icon name="leaf" size={36} /></div>
           <h3>Odpowiedzialność</h3>
           <p>Szanujemy środowisko i dobrostan zwierząt. Inwestujemy w technologie, które zmniejszają nasz ślad ekologiczny i podnoszą standard hodowli.</p>
         </div>
-        <div class="values__card">
+        <div class="values__card reveal reveal--delay-4">
           <div class="values__icon"><Icon name="handshake" size={36} /></div>
           <h3>Zaufanie</h3>
           <p>Nasi klienci współpracują z nami od lat, bo wiedzą, czego się spodziewać. Terminowość, stała jakość i otwarta komunikacja to fundament każdej relacji.</p>

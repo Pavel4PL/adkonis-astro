@@ -52,14 +52,14 @@ const productSchemas = eggClasses.map((c) => ({
   <!-- Hero Produkty -->
   <section class="products-hero">
     <div class="container products-hero__inner">
-      <div class="products-hero__content">
+      <div class="products-hero__content reveal reveal--left">
         <span class="products-hero__badge">Nasze Produkty</span>
         <h1>Jaja kurze najwyższej jakości</h1>
         <p class="products-hero__subtitle">
           Oferujemy jaja kurze we wszystkich klasach wagowych — od klasy S po XL. Każde jajko pochodzi z naszych własnych ferm, gdzie kontrolujemy cały proces od przygotowania paszy po pakowanie.
         </p>
       </div>
-      <div class="products-hero__image">
+      <div class="products-hero__image reveal reveal--right">
         <Image
           src={asortyment}
           alt="Asortyment jaj kurzych Adkonis"
@@ -80,26 +80,34 @@ const productSchemas = eggClasses.map((c) => ({
         subtitle="Każda klasa odpowiada innym potrzebom — od domowej kuchni po przemysłową produkcję cukierniczą"
       />
       <div class="egg-classes__grid">
-        <ProductCard
-          name="S"
-          weightRange="poniżej 53 g"
-          description="Idealne do drobnego wypieku domowego i przekąsek. Mniejsza porcja — mniej kalorii w jednym jajku."
-        />
-        <ProductCard
-          name="M"
-          weightRange="53 — 63 g"
-          description="Najpopularniejsza klasa w polskich kuchniach. Uniwersalne zastosowanie — od jajecznicy po ciasta i naleśniki."
-        />
-        <ProductCard
-          name="L"
-          weightRange="63 — 73 g"
-          description="Większe jajka z bogatszym żółtkiem. Wybór piekarni i cukierni ceniących intensywny kolor i smak wypieków."
-        />
-        <ProductCard
-          name="XL"
-          weightRange="powyżej 73 g"
-          description="Klasa premium o najwyższej wadze. Doskonałe do gastronomii, produkcji makaronów i wyrobów cukierniczych na dużą skalę."
-        />
+        <div class="reveal reveal--delay-1">
+          <ProductCard
+            name="S"
+            weightRange="poniżej 53 g"
+            description="Idealne do drobnego wypieku domowego i przekąsek. Mniejsza porcja — mniej kalorii w jednym jajku."
+          />
+        </div>
+        <div class="reveal reveal--delay-2">
+          <ProductCard
+            name="M"
+            weightRange="53 — 63 g"
+            description="Najpopularniejsza klasa w polskich kuchniach. Uniwersalne zastosowanie — od jajecznicy po ciasta i naleśniki."
+          />
+        </div>
+        <div class="reveal reveal--delay-3">
+          <ProductCard
+            name="L"
+            weightRange="63 — 73 g"
+            description="Większe jajka z bogatszym żółtkiem. Wybór piekarni i cukierni ceniących intensywny kolor i smak wypieków."
+          />
+        </div>
+        <div class="reveal reveal--delay-4">
+          <ProductCard
+            name="XL"
+            weightRange="powyżej 73 g"
+            description="Klasa premium o najwyższej wadze. Doskonałe do gastronomii, produkcji makaronów i wyrobów cukierniczych na dużą skalę."
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -107,7 +115,7 @@ const productSchemas = eggClasses.map((c) => ({
   <!-- Jakość i Żółtko -->
   <section class="quality section">
     <div class="container quality__inner">
-      <div class="quality__image">
+      <div class="quality__image reveal reveal--left">
         <Image
           src={zoltko}
           alt="Złociste żółtko świeżego jajka Adkonis"
@@ -117,7 +125,7 @@ const productSchemas = eggClasses.map((c) => ({
           class="img-card"
         />
       </div>
-      <div class="quality__content">
+      <div class="quality__content reveal reveal--right">
         <h2>Wyjątkowy kolor i smak</h2>
         <p>
           Sekretem naszych jaj jest odpowiednio zbilansowana pasza. Dzięki zawartości kukurydzy i naturalnych barwników roślinnych nasze żółtka zyskują głęboki, <b>złocisto-pomarańczowy kolor</b>, tak pożądany przez mistrzów cukiernictwa i szefów kuchni.
@@ -137,22 +145,22 @@ const productSchemas = eggClasses.map((c) => ({
         subtitle="Pełna kontrola nad procesem produkcji to nasza największa przewaga"
       />
       <div class="transparency__timeline">
-        <div class="transparency__step">
+        <div class="transparency__step reveal reveal--delay-1">
           <div class="transparency__number">1</div>
           <h3>Własna mieszalnia pasz</h3>
           <p>Produkujemy pasze na miejscu, kontrolując skład i jakość każdej partii. Zboża od sprawdzonych dostawców, zbilansowane receptury pod nadzorem zootechnika.</p>
         </div>
-        <div class="transparency__step">
+        <div class="transparency__step reveal reveal--delay-2">
           <div class="transparency__number">2</div>
           <h3>Nowoczesne kurniki</h3>
           <p>Nasze nioski żyją w kontrolowanych warunkach — odpowiednia temperatura, wentylacja, oświetlenie i dostęp do wody. System monitoringu działa 24/7.</p>
         </div>
-        <div class="transparency__step">
+        <div class="transparency__step reveal reveal--delay-3">
           <div class="transparency__number">3</div>
           <h3>Codzienny odbiór i selekcja</h3>
           <p>Jaja są zbierane codziennie, a następnie sortowane według wagi, kontrolowane pod kątem jakości skorupy i pakowane w sterylnych warunkach.</p>
         </div>
-        <div class="transparency__step">
+        <div class="transparency__step reveal reveal--delay-4">
           <div class="transparency__number">4</div>
           <h3>Dostawa w łańcuchu chłodniczym</h3>
           <p>Gotowe jaja trafiają do klientów naszą flotą chłodniczą — od kurnika do sklepu w możliwie najkrótszym czasie, z zachowaniem świeżości.</p>
@@ -164,7 +172,7 @@ const productSchemas = eggClasses.map((c) => ({
   <!-- Etyka i dobrostan -->
   <section class="ethics section">
     <div class="container ethics__inner">
-      <div class="ethics__content">
+      <div class="ethics__content reveal reveal--left">
         <h2>Odpowiedzialna produkcja</h2>
         <p>
           Wierzymy, że jakość jaj zaczyna się od dobrostanu zwierząt. Nasze kurniki spełniają wszystkie wymogi unijne i krajowe dotyczące warunków hodowli. Regularny nadzór weterynaryjny i monitoring zdrowia stada to dla nas standard, nie dodatek.
@@ -173,7 +181,7 @@ const productSchemas = eggClasses.map((c) => ({
           Transparentność to nie slogan — to nasza codzienność. Każde jajko jest oznakowane kodem identyfikacyjnym, dzięki któremu można prześledzić jego pochodzenie aż do konkretnego kurnika.
         </p>
       </div>
-      <div class="ethics__image">
+      <div class="ethics__image reveal reveal--right">
         <Image
           src={kurnik}
           alt="Nowoczesny kurnik z systemem monitoringu"

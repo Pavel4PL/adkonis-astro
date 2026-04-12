@@ -28,7 +28,7 @@ const websiteSchema = {
   <!-- Hero -->
   <section class="hero">
     <div class="container hero__inner">
-      <div class="hero__content">
+      <div class="hero__content reveal reveal--left">
         <span class="hero__badge">Od 1971 roku</span>
         <h1 class="hero__title">
           Największy producent jaj kurzych na Pomorzu
@@ -41,7 +41,7 @@ const websiteSchema = {
           <a href="/produkty" class="btn btn-outline">Nasze Produkty</a>
         </div>
       </div>
-      <div class="hero__image">
+      <div class="hero__image reveal reveal--right">
         <Image
           src={heroFarm}
           alt="Panorama nowoczesnej fermy z jajami kurzymi na tle zielonych pastwisk"
@@ -59,9 +59,9 @@ const websiteSchema = {
   <section class="stats section">
     <div class="container">
       <div class="stats__grid">
-        <StatCard value="240 000" label="niosek w stadzie" />
-        <StatCard value="Własna" label="mieszalnia pasz" />
-        <StatCard value="Od 1971" label="roku tradycji" />
+        <div class="reveal reveal--delay-1"><StatCard value="240 000" label="niosek w stadzie" /></div>
+        <div class="reveal reveal--delay-2"><StatCard value="Własna" label="mieszalnia pasz" /></div>
+        <div class="reveal reveal--delay-3"><StatCard value="Od 1971" label="roku tradycji" /></div>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@ const websiteSchema = {
   <!-- O nas krótko -->
   <section class="about-brief section">
     <div class="container about-brief__inner">
-      <div class="about-brief__content">
+      <div class="about-brief__content reveal reveal--left">
         <SectionHeading
           title="Rodzinna firma z pomorską tradycją"
           subtitle="Ponad pół wieku doświadczenia w produkcji jaj najwyższej jakości"
@@ -82,7 +82,7 @@ const websiteSchema = {
         </p>
         <a href="/o-fermie" class="btn btn-outline about-brief__link">Poznaj naszą historię</a>
       </div>
-      <div class="about-brief__image">
+      <div class="about-brief__image reveal reveal--right">
         <Image
           src={rodzina}
           alt="Rodzina Adkonis na tle fermy"
@@ -103,13 +103,13 @@ const websiteSchema = {
         subtitle="Obsługujemy zarówno klientów biznesowych, jak i konsumentów indywidualnych"
       />
       <div class="dual-cta__grid">
-        <div class="dual-cta__card">
+        <div class="dual-cta__card reveal reveal--delay-1">
           <div class="dual-cta__icon"><Icon name="building" size={40} /></div>
           <h3>Dla Biznesu</h3>
           <p>Hurtowe dostawy jaj kurzych dla piekarni, sieci handlowych, gastronomii i przemysłu spożywczego. Własna flota, 14 tras, certyfikaty GMP+ i HACCP.</p>
           <a href="/b2b" class="btn btn-primary">Oferta Hurtowa</a>
         </div>
-        <div class="dual-cta__card">
+        <div class="dual-cta__card reveal reveal--delay-2">
           <div class="dual-cta__icon"><Icon name="basket" size={40} /></div>
           <h3>Dla Konsumentów</h3>
           <p>Jaja kurze najwyższej jakości w klasach S, M, L i XL. Produkowane z troską o dobrostan zwierząt i transparentność procesu.</p>

@@ -59,7 +59,7 @@ const organizationSchema = {
   <!-- Hero B2B -->
   <section class="b2b-hero">
     <div class="container b2b-hero__inner">
-      <div class="b2b-hero__content">
+      <div class="b2b-hero__content reveal reveal--left">
         <span class="b2b-hero__badge">Oferta B2B</span>
         <h1>Niezawodne dostawy jaj kurzych dla Twojego biznesu</h1>
         <p class="b2b-hero__subtitle">
@@ -67,7 +67,7 @@ const organizationSchema = {
         </p>
         <a href="#kontakt" class="btn btn-accent">Zapytaj o współpracę</a>
       </div>
-      <div class="b2b-hero__image">
+      <div class="b2b-hero__image reveal reveal--right">
         <Image
           src={magazyn}
           alt="Pakowanie jaj na palety w magazynie Adkonis"
@@ -88,22 +88,22 @@ const organizationSchema = {
         subtitle="Pełna kontrola nad łańcuchem dostaw — od paszy po dostawę do Twojego magazynu"
       />
       <div class="why__grid">
-        <div class="why__card">
+        <div class="why__card reveal reveal--delay-1">
           <div class="why__icon"><Icon name="truck" size={36} /></div>
           <h3>Własna flota chłodnicza</h3>
           <p>Dysponujemy flotą samochodów chłodniczych, która gwarantuje utrzymanie łańcucha chłodniczego od kurnika do punktu odbioru. Bez pośredników, bez opóźnień.</p>
         </div>
-        <div class="why__card">
+        <div class="why__card reveal reveal--delay-2">
           <div class="why__icon"><Icon name="route" size={36} /></div>
           <h3>14 stałych tras dostaw</h3>
           <p>Regularne trasy obejmujące całe Pomorze i okolice. Dostawy realizowane w ustalonych dniach tygodnia — możesz na nas polegać jak na zegarku.</p>
         </div>
-        <div class="why__card">
+        <div class="why__card reveal reveal--delay-3">
           <div class="why__icon"><Icon name="package" size={36} /></div>
           <h3>Elastyczne zamówienia</h3>
           <p>Od pojedynczych palet po pełne ładunki TIR. Wszystkie klasy wagowe (S, M, L, XL) dostępne w ciągłej sprzedaży. Indywidualne warunki cenowe przy dłuższej współpracy.</p>
         </div>
-        <div class="why__card">
+        <div class="why__card reveal reveal--delay-4">
           <div class="why__icon"><Icon name="wheat" size={36} /></div>
           <h3>Własna mieszalnia pasz</h3>
           <p>Pełna kontrola nad składem paszy to gwarancja powtarzalnej jakości jaj. Nasze nioski otrzymują zbilansowane, sprawdzone mieszanki produkowane na miejscu.</p>
@@ -115,7 +115,7 @@ const organizationSchema = {
   <!-- Logistyka -->
   <section class="logistics section">
     <div class="container logistics__inner">
-      <div class="logistics__image">
+      <div class="logistics__image reveal reveal--left">
         <Image
           src={flotaB2b}
           alt="Nowoczesna flota transportowa Adkonis"
@@ -125,7 +125,7 @@ const organizationSchema = {
           class="img-card"
         />
       </div>
-      <div class="logistics__content">
+      <div class="logistics__content reveal reveal--right">
         <h2>Logistyka, która działa</h2>
         <p>
           Nasza flota realizuje dostawy na 14 stałych trasach, pokrywających Trójmiasto, Słupsk, Koszalin, Lębork, Bytów i okolice. Każdy pojazd jest wyposażony w system monitoringu temperatury.
@@ -148,17 +148,17 @@ const organizationSchema = {
         subtitle="Spełniamy najwyższe wymagania branży spożywczej"
       />
       <div class="certs__grid">
-        <div class="certs__card">
+        <div class="certs__card reveal reveal--delay-1">
           <div class="certs__badge">GMP+</div>
           <h3>Good Manufacturing Practice Plus</h3>
           <p>Certyfikat potwierdzający stosowanie dobrych praktyk produkcyjnych na każdym etapie — od przyjęcia surowców paszowych po pakowanie gotowego produktu.</p>
         </div>
-        <div class="certs__card">
+        <div class="certs__card reveal reveal--delay-2">
           <div class="certs__badge">HACCP</div>
           <h3>PN-EN ISO 22000:2018</h3>
           <p>System zarządzania bezpieczeństwem żywności oparty na analizie zagrożeń i krytycznych punktów kontroli. Gwarancja, że każde jajko spełnia normy bezpieczeństwa.</p>
         </div>
-        <div class="certs__card">
+        <div class="certs__card reveal reveal--delay-3">
           <div class="certs__badge">WET</div>
           <h3>Nadzór weterynaryjny</h3>
           <p>Ferma objęta stałym nadzorem Powiatowego Inspektoratu Weterynarii. Regularne kontrole zdrowia stada i badania laboratoryjne jaj.</p>
@@ -170,7 +170,7 @@ const organizationSchema = {
   <!-- Formularz kontaktowy -->
   <section class="contact-section section" id="kontakt">
     <div class="container contact-section__inner">
-      <div class="contact-section__info">
+      <div class="contact-section__info reveal reveal--left">
         <h2>Rozpocznij współpracę</h2>
         <p>
           Wypełnij formularz, a nasz dział handlowy skontaktuje się z Tobą w ciągu 24 godzin roboczych. Przygotujemy indywidualną ofertę dopasowaną do Twoich potrzeb.
@@ -190,7 +190,7 @@ const organizationSchema = {
           </div>
         </div>
       </div>
-      <div class="contact-section__form">
+      <div class="contact-section__form reveal reveal--right">
         <ContactForm />
       </div>
     </div>
