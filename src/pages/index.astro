@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import StatCard from '../components/StatCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
-import heroFarm from '../assets/images/hero-farm.jpg';
+import heroFarm from '../assets/images/hero-nowe.jpg';
 import rodzina from '../assets/images/rodzina.jpg';
 
 const websiteSchema = {
@@ -21,15 +21,15 @@ const websiteSchema = {
 ---
 
 <Layout
-  title="Fermy Kur Adkonis — Największy producent jaj na Pomorzu od 1971"
-  description="Fermy Kur Adkonis — 240 tys. niosek, własna mieszalnia pasz, zintegrowana produkcja jaj kurzych. Tradycja od 1971 r. Dostawy na 14 trasach w całym regionie."
+  title="Fermy Kur Adkonis — Największy producent jaj na Pomorzu od 1972"
+  description="Fermy Kur Adkonis — 240 tys. niosek, własna mieszalnia pasz, zintegrowana produkcja jaj kurzych. Tradycja od 1972 r. Dostawy na 14 trasach w całym regionie."
   extraSchema={websiteSchema}
 >
   <!-- Hero -->
   <section class="hero">
     <div class="container hero__inner">
       <div class="hero__content reveal reveal--left">
-        <span class="hero__badge">Od 1971 roku</span>
+        <span class="hero__badge">Od 1972 roku</span>
         <h1 class="hero__title">
           Największy producent jaj kurzych na Pomorzu
         </h1>
@@ -61,7 +61,7 @@ const websiteSchema = {
       <div class="stats__grid">
         <div class="reveal reveal--delay-1"><StatCard value="240 000" label="niosek w stadzie" /></div>
         <div class="reveal reveal--delay-2"><StatCard value="Własna" label="mieszalnia pasz" /></div>
-        <div class="reveal reveal--delay-3"><StatCard value="Od 1971" label="roku tradycji" /></div>
+        <div class="reveal reveal--delay-3"><StatCard value="Od 1972" label="roku tradycji" /></div>
       </div>
     </div>
   </section>
@@ -75,7 +75,7 @@ const websiteSchema = {
           subtitle="Ponad pół wieku doświadczenia w produkcji jaj najwyższej jakości"
         />
         <p class="about-brief__text">
-          Fermy Kur Adkonis to największy producent jaj kurzych na Pomorzu, działający nieprzerwanie od 1971 roku. Nasz sukces opiera się na prostej zasadzie — kontrolujemy cały proces produkcji. Od własnej mieszalni pasz, przez nowoczesne kurniki, po dostawę własną flotą chłodniczą.
+          Fermy Kur Adkonis to największy producent jaj kurzych na Pomorzu, działający nieprzerwanie od 1972 roku. Nasz sukces opiera się na prostej zasadzie — kontrolujemy cały proces produkcji. Od własnej mieszalni pasz, przez nowoczesne kurniki, po dostawę własną flotą chłodniczą.
         </p>
         <p class="about-brief__text">
           Dzięki temu nasi klienci — piekarnie, sieci handlowe, zakłady gastronomiczne i konsumenci indywidualni — otrzymują jaja, których jakość i świeżość są gwarantowane na każdym etapie.
@@ -130,7 +130,7 @@ const websiteSchema = {
 
   .hero__inner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 0.9fr 1.1fr;
     gap: var(--space-2xl);
     align-items: center;
   }
@@ -161,6 +161,19 @@ const websiteSchema = {
     display: flex;
     gap: var(--space-sm);
     flex-wrap: wrap;
+  }
+
+  .hero__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+
+  .hero__image .img-card {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
   }
 
   /* Stats */

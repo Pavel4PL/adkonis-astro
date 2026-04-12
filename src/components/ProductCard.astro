@@ -9,9 +9,10 @@ interface Props {
   name: 'S' | 'M' | 'L' | 'XL';
   weightRange: string;
   description: string;
+  price?: string;
 }
 
-const { name, weightRange, description } = Astro.props;
+const { name, weightRange, description, price } = Astro.props;
 
 // Files were swapped — symmetric remap: S↔XL and M↔L
 const imageMap = {
@@ -37,7 +38,10 @@ const image = imageMap[name];
     />
   </div>
   <div class="product-card__body">
-    <span class="product-card__weight">{weightRange}</span>
+    <div class="product-card__meta">
+      <span class="product-card__weight">{weightRange}</span>
+      {price && <span class="product-card__price">{price} za szt.</span>}
+    </div>
     <p class="product-card__desc">{description}</p>
   </div>
 </div>
@@ -48,6 +52,10 @@ const image = imageMap[name];
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
     box-shadow: var(--shadow-sm);
     transition: transform var(--duration-base) var(--ease-out),
                 box-shadow var(--duration-base) var(--ease-out),
@@ -98,6 +106,18 @@ const image = imageMap[name];
 
   .product-card__body {
     padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .product-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .product-card__weight {
@@ -105,7 +125,16 @@ const image = imageMap[name];
     font-size: var(--font-size-base);
     font-weight: 600;
     color: var(--color-primary);
-    margin-bottom: 0.5rem;
+  }
+
+  .product-card__price {
+    display: inline-block;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--color-accent-dark);
+    background-color: var(--color-accent-light);
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-sm);
   }
 
   .product-card__desc {

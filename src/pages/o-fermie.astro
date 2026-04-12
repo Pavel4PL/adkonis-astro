@@ -6,6 +6,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
 import historia from '../assets/images/historia.jpg';
 import panoramaFermy from '../assets/images/panorama-fermy.jpg';
+import noweBiuro from '../assets/images/nowe-biuro.jpg';
 
 const breadcrumbs = [
   { name: 'Strona główna', url: '/' },
@@ -14,8 +15,8 @@ const breadcrumbs = [
 ---
 
 <Layout
-  title="O Fermie Adkonis — Historia od 1971 roku"
-  description="Poznaj historię Ferm Kur Adkonis — rodzinna tradycja od 1971 r., rozwój od małej fermy do największego producenta jaj na Pomorzu. Wartości, ludzie, misja."
+  title="O Fermie Adkonis — Historia od 1972 roku"
+  description="Poznaj historię Ferm Kur Adkonis — rodzinna tradycja od 1972 r., rozwój od małej fermy do największego producenta jaj na Pomorzu. Wartości, ludzie, misja."
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -25,7 +26,7 @@ const breadcrumbs = [
         <span class="about-hero__badge">O Fermie</span>
         <h1>Ponad pół wieku tradycji, jakości i&nbsp;zaufania</h1>
         <p class="about-hero__subtitle">
-          Fermy Kur Adkonis to rodzinne przedsiębiorstwo, które od 1971 roku nieprzerwanie dostarcza jaja kurze najwyższej jakości. Nasza historia to opowieść o ciężkiej pracy, odwadze w podejmowaniu decyzji i szacunku do natury.
+          Fermy Kur Adkonis to rodzinne przedsiębiorstwo, które od 1972 roku nieprzerwanie dostarcza jaja kurze najwyższej jakości. Nasza historia to opowieść o ciężkiej pracy, odwadze w podejmowaniu decyzji i szacunku do natury.
         </p>
       </div>
       <div class="about-hero__image reveal reveal--right">
@@ -53,10 +54,10 @@ const breadcrumbs = [
       <div class="timeline__list">
         <div class="reveal reveal--left reveal--delay-1">
           <TimelineItem
-            year="1971"
-            title="Początki fermy"
-            description="Rodzina Adkonis zakłada małą fermę drobiu w Węglewie koło Miastka. Kilkaset kur, ręczne zbieranie jaj i dostawy do okolicznych sklepów — tak zaczęła się nasza historia."
-          />
+          year="1972"
+          title="Początki fermy"
+          description="Rodzina Adkonis bierze pierwsze szlify w hodowli: 12 ha ziemi i 200 kur wylęgowych w Kwakowie koło Słupska. Ręczne zbieranie jaj i dostawy do okolicznych sklepów — tak zaczęła się nasza historia."
+        />
         </div>
         <div class="reveal reveal--left reveal--delay-2">
           <TimelineItem
@@ -67,10 +68,10 @@ const breadcrumbs = [
         </div>
         <div class="reveal reveal--left reveal--delay-3">
           <TimelineItem
-            year="1995"
-            title="Modernizacja i mechanizacja"
-            description="Inwestycja w nowoczesne systemy klatkowe, automatyczny odbiór jaj i sortownicę. Produkcja rośnie, a jakość staje się jeszcze bardziej powtarzalna."
-          />
+          year="1995"
+          title="Modernizacja i mechanizacja"
+          description="Inwestycja w nowoczesne systemy klatkowe Big Dutchman, automatyczny odbiór jaj i sortownicę. Produkcja rośnie, a jakość staje się jeszcze bardziej powtarzalna."
+        />
         </div>
         <div class="reveal reveal--left reveal--delay-4">
           <TimelineItem
@@ -139,6 +140,31 @@ const breadcrumbs = [
           <h3>Zaufanie</h3>
           <p>Nasi klienci współpracują z nami od lat, bo wiedzą, czego się spodziewać. Terminowość, stała jakość i otwarta komunikacja to fundament każdej relacji.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nowa siedziba -->
+  <section class="new-hq section">
+    <div class="container new-hq__inner">
+      <div class="new-hq__content reveal reveal--left">
+        <h2>Inwestycja w nowoczesność</h2>
+        <p>
+          Nieustannie się rozwijamy. Naszą odpowiedzią na rosnące portfolio klientów i zwiększające się potrzeby produkcyjne jest budowa i modernizacja powiększonej siedziby. Będzie ona stanowić nasz centralny węzeł logistyczno-administracyjny na całe Pomorze.
+        </p>
+        <p>
+          Nawiązująca do regionalnych tradycji architektura (charakterystyczny rygiel z czerwonej cegły i surowego drewna) łączy się tutaj ze spektakularnym, ogromnym przeszkleniem najnowszej generacji. Ta bryła to dowód na to, w jakim punkcie jesteśmy: szanujemy ciężką pracę i historię od 1972 roku, ale standardami i ambicjami sięgamy w przyszłość.
+        </p>
+      </div>
+      <div class="new-hq__image reveal reveal--right">
+        <Image
+          src={noweBiuro}
+          alt="Wizualizacja nowej reprezentacyjnej siedziby firmy Adkonis"
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+          class="img-card"
+        />
       </div>
     </div>
   </section>
@@ -266,6 +292,27 @@ const breadcrumbs = [
     margin-inline: auto;
   }
 
+  /* New HQ */
+  .new-hq {
+    background-color: var(--color-bg);
+  }
+
+  .new-hq__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .new-hq__content h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .new-hq__content p {
+    margin-bottom: var(--space-sm);
+    max-width: 55ch;
+  }
+
   /* CTA */
   .about-cta {
     background-color: var(--color-primary-light);
@@ -296,7 +343,8 @@ const breadcrumbs = [
   }
 
   @media (max-width: 768px) {
-    .about-hero__inner {
+    .about-hero__inner,
+    .new-hq__inner {
       grid-template-columns: 1fr;
       text-align: center;
     }

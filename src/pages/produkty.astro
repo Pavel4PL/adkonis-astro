@@ -35,7 +35,7 @@ const productSchemas = eggClasses.map((c) => ({
     name: 'Fermy Kur Adkonis',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Miastko',
+      addressLocality: 'Kwakowo',
       addressRegion: 'Pomorskie',
       addressCountry: 'PL',
     },
@@ -84,6 +84,7 @@ const productSchemas = eggClasses.map((c) => ({
           <ProductCard
             name="S"
             weightRange="poniżej 53 g"
+            price="0,65 zł"
             description="Idealne do drobnego wypieku domowego i przekąsek. Mniejsza porcja — mniej kalorii w jednym jajku."
           />
         </div>
@@ -91,6 +92,7 @@ const productSchemas = eggClasses.map((c) => ({
           <ProductCard
             name="M"
             weightRange="53 — 63 g"
+            price="0,80 zł"
             description="Najpopularniejsza klasa w polskich kuchniach. Uniwersalne zastosowanie — od jajecznicy po ciasta i naleśniki."
           />
         </div>
@@ -98,6 +100,7 @@ const productSchemas = eggClasses.map((c) => ({
           <ProductCard
             name="L"
             weightRange="63 — 73 g"
+            price="0,90 zł"
             description="Większe jajka z bogatszym żółtkiem. Wybór piekarni i cukierni ceniących intensywny kolor i smak wypieków."
           />
         </div>
@@ -105,6 +108,7 @@ const productSchemas = eggClasses.map((c) => ({
           <ProductCard
             name="XL"
             weightRange="powyżej 73 g"
+            price="1,20 zł"
             description="Klasa premium o najwyższej wadze. Doskonałe do gastronomii, produkcji makaronów i wyrobów cukierniczych na dużą skalę."
           />
         </div>
@@ -244,6 +248,11 @@ const productSchemas = eggClasses.map((c) => ({
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-md);
+  }
+
+  .egg-classes__grid > div {
+    display: flex;
+    flex-direction: column;
   }
 
   /* Transparency */
