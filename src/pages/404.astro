@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Strona nie znaleziona — Fermy Kur Adkonis"
+  description="Wybrana strona nie istnieje. Wróć na stronę główną lub skorzystaj z menu nawigacyjnego."
+>
+  <section class="notfound section">
+    <div class="container notfound__inner">
+      <span class="notfound__code" aria-hidden="true">404</span>
+      <h1 class="notfound__title">Strona nie znaleziona</h1>
+      <p class="notfound__text">
+        Wygląda na to, że to jajko się potłukło. Szukana strona nie istnieje
+        lub została przeniesiona.
+      </p>
+      <p class="notfound__hint">Skorzystaj z jednej z poniższych opcji:</p>
+
+      <div class="notfound__actions">
+        <a href="/" class="btn btn-primary">Strona główna</a>
+        <a href="/b2b" class="btn btn-outline">Oferta hurtowa</a>
+        <a href="/produkty" class="btn btn-outline">Nasze produkty</a>
+      </div>
+
+      <p class="notfound__contact">
+        Masz pytanie? Zadzwoń:
+        <a href="tel:+48598572400">+48 59 857 24 00</a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .notfound {
+    padding-top: calc(var(--space-section) + var(--space-lg));
+    padding-bottom: var(--space-section);
+    background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-bg) 100%);
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  .notfound__inner {
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .notfound__code {
+    display: block;
+    font-size: 8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-primary);
+    letter-spacing: -0.05em;
+    margin-bottom: var(--space-sm);
+  }
+
+  .notfound__title {
+    margin-bottom: var(--space-md);
+  }
+
+  .notfound__text {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-md);
+    margin-inline: auto;
+  }
+
+  .notfound__hint {
+    font-size: var(--font-size-base);
+    color: var(--color-text-light);
+    margin-bottom: var(--space-lg);
+    margin-inline: auto;
+  }
+
+  .notfound__actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-xl);
+  }
+
+  .notfound__contact {
+    font-size: var(--font-size-base);
+    color: var(--color-text-light);
+    margin-inline: auto;
+  }
+
+  .notfound__contact a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .notfound__code {
+      font-size: 6rem;
+    }
+  }
+</style>

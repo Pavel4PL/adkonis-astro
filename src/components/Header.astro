@@ -21,13 +21,18 @@ const navLinks = [
       />
     </a>
 
-    <button class="header__toggle" aria-label="Otwórz menu" aria-expanded="false">
+    <button
+      class="header__toggle"
+      aria-label="Otwórz menu"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
       <span class="header__toggle-bar"></span>
       <span class="header__toggle-bar"></span>
       <span class="header__toggle-bar"></span>
     </button>
 
-    <nav class="header__nav">
+    <nav class="header__nav" id="primary-nav" aria-label="Nawigacja główna">
       <ul class="header__nav-list">
         {navLinks.map((link) => (
           <li>
@@ -46,18 +51,48 @@ const navLinks = [
 </header>
 
 <script>
-  const toggle = document.querySelector('.header__toggle');
-  const nav = document.querySelector('.header__nav');
+  const toggle = document.querySelector<HTMLButtonElement>('.header__toggle');
+  const nav = document.querySelector<HTMLElement>('.header__nav');
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('.header__nav a');
+
+  function closeMenu() {
+    if (!nav || !toggle) return;
+    nav.removeAttribute('data-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Otwórz menu');
+  }
+
+  function openMenu() {
+    if (!nav || !toggle) return;
+    nav.setAttribute('data-open', '');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Zamknij menu');
+  }
 
   toggle?.addEventListener('click', () => {
     const isOpen = nav?.hasAttribute('data-open');
     if (isOpen) {
-      nav?.removeAttribute('data-open');
-      toggle.setAttribute('aria-expanded', 'false');
+      closeMenu();
     } else {
-      nav?.setAttribute('data-open', '');
-      toggle.setAttribute('aria-expanded', 'true');
+      openMenu();
     }
+  });
+
+  // Close menu on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.hasAttribute('data-open')) {
+      closeMenu();
+      toggle?.focus();
+    }
+  });
+
+  // Close menu on nav link click (mobile)
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (nav?.hasAttribute('data-open')) {
+        closeMenu();
+      }
+    });
   });
 </script>
 
@@ -82,13 +117,22 @@ const navLinks = [
   .header__logo {
     display: flex;
     align-items: center;
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .header__logo:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
   }
 
   .header__logo-img {
-    height: 56px;
+    height: 48px;
     width: auto;
     object-fit: contain;
-    border-radius: var(--radius-sm);
+    display: block;
   }
 
   .header__toggle {

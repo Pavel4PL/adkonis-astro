@@ -12,16 +12,18 @@ interface Props {
 
 const { title, description, canonical, ogImage } = Astro.props;
 
-const siteUrl = 'https://adkonis.pl';
+// Uses Astro.site from astro.config.mjs (https://adkonis.pl).
+// Fallback to current origin if site is not configured (e.g. preview deploys).
+const siteUrl = Astro.site?.href.replace(/\/$/, '') || Astro.url.origin;
 const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
-const ogImageUrl = ogImage || `${siteUrl}/og-default.jpg`;
+const ogImageUrl = ogImage || new URL('/og-default.jpg', siteUrl).href;
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Fermy Kur Adkonis',
   description: 'Największy producent jaj kurzych na Pomorzu – zintegrowana produkcja od ziarna do jajka.',
-  url: siteUrl,
+  url: 'https://adkonis.pl',
   telephone: '+48 59 857 24 00',
   email: 'biuro@adkonis.pl',
   foundingDate: '1971',
