@@ -225,6 +225,14 @@ const breadcrumbs = [
   .values__card {
     text-align: center;
     padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    transition: transform var(--duration-base) var(--ease-out),
+                background-color var(--duration-base) var(--ease-out);
+  }
+
+  .values__card:hover {
+    transform: translateY(-4px);
+    background-color: var(--color-bg);
   }
 
   .values__icon {
@@ -238,6 +246,15 @@ const breadcrumbs = [
     color: var(--color-primary);
     margin-bottom: var(--space-sm);
     margin-inline: auto;
+    transition: transform var(--duration-base) var(--ease-spring),
+                background-color var(--duration-base) var(--ease-out),
+                color var(--duration-base) var(--ease-out);
+  }
+
+  .values__card:hover .values__icon {
+    transform: scale(1.08) rotate(-3deg);
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
   }
 
   .values__card h3 {

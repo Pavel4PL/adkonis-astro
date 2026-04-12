@@ -244,6 +244,15 @@ const organizationSchema = {
     border-radius: var(--radius-xl);
     padding: var(--space-lg);
     box-shadow: var(--shadow-sm);
+    transition: transform var(--duration-base) var(--ease-out),
+                box-shadow var(--duration-base) var(--ease-out),
+                border-color var(--duration-base) var(--ease-out);
+  }
+
+  .why__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-primary-light);
   }
 
   .why__icon {
@@ -256,6 +265,15 @@ const organizationSchema = {
     background-color: var(--color-primary-light);
     color: var(--color-primary);
     margin-bottom: var(--space-sm);
+    transition: transform var(--duration-base) var(--ease-spring),
+                background-color var(--duration-base) var(--ease-out),
+                color var(--duration-base) var(--ease-out);
+  }
+
+  .why__card:hover .why__icon {
+    transform: scale(1.08) rotate(-3deg);
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
   }
 
   .why__card h3 {
@@ -313,6 +331,15 @@ const organizationSchema = {
     padding: var(--space-lg);
     text-align: center;
     box-shadow: var(--shadow-sm);
+    transition: transform var(--duration-base) var(--ease-out),
+                box-shadow var(--duration-base) var(--ease-out),
+                border-color var(--duration-base) var(--ease-out);
+  }
+
+  .certs__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-primary-light);
   }
 
   .certs__badge {
@@ -324,6 +351,15 @@ const organizationSchema = {
     padding: 0.5rem 1.5rem;
     border-radius: var(--radius-md);
     margin-bottom: var(--space-sm);
+    transition: transform var(--duration-base) var(--ease-spring),
+                background-color var(--duration-base) var(--ease-out),
+                color var(--duration-base) var(--ease-out);
+  }
+
+  .certs__card:hover .certs__badge {
+    transform: scale(1.05);
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
   }
 
   .certs__card h3 {

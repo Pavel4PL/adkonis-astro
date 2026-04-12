@@ -258,6 +258,8 @@ p {
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
   object-fit: cover;
+  transition: transform var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
 }
 
 .img-card--hero {
@@ -277,11 +279,14 @@ p {
   font-size: var(--font-size-base);
   font-weight: 600;
   border-radius: var(--radius-xl);
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  transition: background-color var(--duration-base) var(--ease-out),
+              color var(--duration-base) var(--ease-out),
+              transform var(--duration-fast) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-out);
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn:active {
@@ -296,7 +301,7 @@ p {
 
 .btn-primary:hover {
   background-color: var(--color-primary-dark);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-hover);
 }
 
 .btn-accent {
@@ -307,7 +312,7 @@ p {
 
 .btn-accent:hover {
   background-color: var(--color-accent-dark);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-hover-accent);
 }
 
 .btn-outline {
