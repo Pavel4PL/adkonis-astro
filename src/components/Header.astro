@@ -94,6 +94,26 @@ const navLinks = [
       }
     });
   });
+
+  // Scroll state for glassmorphism intensification
+  const header = document.querySelector<HTMLElement>('.header');
+  let ticking = false;
+  function updateHeaderScrollState() {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 10);
+    ticking = false;
+  }
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(updateHeaderScrollState);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateHeaderScrollState();
 </script>
 
 <style>
@@ -101,10 +121,27 @@ const navLinks = [
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--color-bg-white);
-    border-bottom: 1px solid var(--color-border);
     height: var(--header-height);
     padding-block: 0.25rem;
+    background-color: rgba(250, 248, 245, 0.72);
+    border-bottom: 1px solid rgba(229, 226, 221, 0.6);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    transition: background-color var(--duration-base) var(--ease-out),
+                box-shadow var(--duration-base) var(--ease-out),
+                border-color var(--duration-base) var(--ease-out);
+  }
+
+  .header.is-scrolled {
+    background-color: rgba(250, 248, 245, 0.88);
+    box-shadow: var(--shadow-sm);
+    border-bottom-color: rgba(229, 226, 221, 0.9);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .header {
+      background-color: var(--color-bg);
+    }
   }
 
   .header__inner {
@@ -160,21 +197,38 @@ const navLinks = [
   }
 
   .header__nav-link {
+    position: relative;
     font-size: var(--font-size-sm);
     font-weight: 500;
     color: var(--color-text-light);
     padding: 0.5rem 0;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  .header__nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width var(--duration-base) var(--ease-out);
   }
 
   .header__nav-link:hover {
     color: var(--color-primary);
   }
 
+  .header__nav-link:hover::after,
+  .header__nav-link--active::after {
+    width: 100%;
+  }
+
   .header__nav-link--active {
     color: var(--color-primary);
-    border-bottom-color: var(--color-primary);
   }
 
   .header__cta {
