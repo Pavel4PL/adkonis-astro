@@ -3,13 +3,58 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
 import magazyn from '../assets/images/magazyn.jpg';
 import flotaB2b from '../assets/images/flota-b2b.jpg';
+
+const breadcrumbs = [
+  { name: 'Strona główna', url: '/' },
+  { name: 'Oferta Hurtowa', url: '/b2b' },
+];
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Fermy Kur Adkonis',
+  url: 'https://adkonis.pl',
+  logo: 'https://adkonis.pl/images/logo-adkonis.jpg',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+48-59-857-24-00',
+    contactType: 'sales',
+    email: 'biuro@adkonis.pl',
+    areaServed: 'PL',
+    availableLanguage: ['Polish'],
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Oferta hurtowa jaj kurzych',
+    itemListElement: [
+      {
+        '@type': 'OfferCatalog',
+        name: 'Jaja kurze hurtowo dla piekarni',
+        description: 'Dostawy regularne dla piekarni i cukierni na Pomorzu',
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Jaja kurze hurtowo dla sieci handlowych',
+        description: 'Stała współpraca z sieciami detalicznymi',
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Jaja kurze hurtowo dla gastronomii',
+        description: 'Dostawy dla restauracji i cateringów',
+      },
+    ],
+  },
+};
 ---
 
 <Layout
   title="Oferta Hurtowa — Fermy Kur Adkonis"
   description="Jaja kurze hurtowo dla piekarni, sieci handlowych i gastronomii. Własna flota chłodnicza, 14 tras dostaw, certyfikaty GMP+ i HACCP. Zapytaj o współpracę."
+  breadcrumbs={breadcrumbs}
+  extraSchema={organizationSchema}
 >
   <!-- Hero B2B -->
   <section class="b2b-hero">
@@ -44,22 +89,22 @@ import flotaB2b from '../assets/images/flota-b2b.jpg';
       />
       <div class="why__grid">
         <div class="why__card">
-          <div class="why__icon">🚛</div>
+          <div class="why__icon"><Icon name="truck" size={36} /></div>
           <h3>Własna flota chłodnicza</h3>
           <p>Dysponujemy flotą samochodów chłodniczych, która gwarantuje utrzymanie łańcucha chłodniczego od kurnika do punktu odbioru. Bez pośredników, bez opóźnień.</p>
         </div>
         <div class="why__card">
-          <div class="why__icon">🗺️</div>
+          <div class="why__icon"><Icon name="route" size={36} /></div>
           <h3>14 stałych tras dostaw</h3>
           <p>Regularne trasy obejmujące całe Pomorze i okolice. Dostawy realizowane w ustalonych dniach tygodnia — możesz na nas polegać jak na zegarku.</p>
         </div>
         <div class="why__card">
-          <div class="why__icon">📦</div>
+          <div class="why__icon"><Icon name="package" size={36} /></div>
           <h3>Elastyczne zamówienia</h3>
           <p>Od pojedynczych palet po pełne ładunki TIR. Wszystkie klasy wagowe (S, M, L, XL) dostępne w ciągłej sprzedaży. Indywidualne warunki cenowe przy dłuższej współpracy.</p>
         </div>
         <div class="why__card">
-          <div class="why__icon">🌾</div>
+          <div class="why__icon"><Icon name="wheat" size={36} /></div>
           <h3>Własna mieszalnia pasz</h3>
           <p>Pełna kontrola nad składem paszy to gwarancja powtarzalnej jakości jaj. Nasze nioski otrzymują zbilansowane, sprawdzone mieszanki produkowane na miejscu.</p>
         </div>
@@ -202,7 +247,14 @@ import flotaB2b from '../assets/images/flota-b2b.jpg';
   }
 
   .why__icon {
-    font-size: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
     margin-bottom: var(--space-sm);
   }
 

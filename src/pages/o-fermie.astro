@@ -3,13 +3,20 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import TimelineItem from '../components/TimelineItem.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
 import historia from '../assets/images/historia.jpg';
 import panoramaFermy from '../assets/images/panorama-fermy.jpg';
+
+const breadcrumbs = [
+  { name: 'Strona główna', url: '/' },
+  { name: 'O Fermie', url: '/o-fermie' },
+];
 ---
 
 <Layout
   title="O Fermie Adkonis — Historia od 1971 roku"
   description="Poznaj historię Ferm Kur Adkonis — rodzinna tradycja od 1971 r., rozwój od małej fermy do największego producenta jaj na Pomorzu. Wartości, ludzie, misja."
+  breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
   <section class="about-hero">
@@ -97,22 +104,22 @@ import panoramaFermy from '../assets/images/panorama-fermy.jpg';
       />
       <div class="values__grid">
         <div class="values__card">
-          <div class="values__icon">👨‍👩‍👧‍👦</div>
+          <div class="values__icon"><Icon name="family" size={36} /></div>
           <h3>Rodzina</h3>
           <p>Ferma to rodzinny biznes prowadzony z pokolenia na pokolenie. Każda decyzja jest podejmowana z myślą o przyszłości — naszych dzieci i naszych klientów.</p>
         </div>
         <div class="values__card">
-          <div class="values__icon">⭐</div>
+          <div class="values__icon"><Icon name="star" size={36} /></div>
           <h3>Jakość</h3>
           <p>Nie idziemy na kompromisy. Własna mieszalnia pasz, codzienne kontrole i certyfikaty branżowe to dla nas minimum, nie cel sam w sobie.</p>
         </div>
         <div class="values__card">
-          <div class="values__icon">🌱</div>
+          <div class="values__icon"><Icon name="leaf" size={36} /></div>
           <h3>Odpowiedzialność</h3>
           <p>Szanujemy środowisko i dobrostan zwierząt. Inwestujemy w technologie, które zmniejszają nasz ślad ekologiczny i podnoszą standard hodowli.</p>
         </div>
         <div class="values__card">
-          <div class="values__icon">🤝</div>
+          <div class="values__icon"><Icon name="handshake" size={36} /></div>
           <h3>Zaufanie</h3>
           <p>Nasi klienci współpracują z nami od lat, bo wiedzą, czego się spodziewać. Terminowość, stała jakość i otwarta komunikacja to fundament każdej relacji.</p>
         </div>
@@ -205,8 +212,16 @@ import panoramaFermy from '../assets/images/panorama-fermy.jpg';
   }
 
   .values__icon {
-    font-size: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
     margin-bottom: var(--space-sm);
+    margin-inline: auto;
   }
 
   .values__card h3 {

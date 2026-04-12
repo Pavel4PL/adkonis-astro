@@ -8,9 +8,11 @@ interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  extraSchema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description, canonical, ogImage } = Astro.props;
+const { title, description, canonical, ogImage, breadcrumbs, extraSchema } = Astro.props;
 
 // Uses Astro.site from astro.config.mjs (https://adkonis.pl).
 // Fallback to current origin if site is not configured (e.g. preview deploys).
@@ -40,6 +42,29 @@ const localBusinessSchema = {
     name: 'Pomorskie',
   },
 };
+
+const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        item: new URL(item.url, siteUrl).href,
+      })),
+    }
+  : null;
+
+const allSchemas: Record<string, unknown>[] = [localBusinessSchema];
+if (breadcrumbSchema) allSchemas.push(breadcrumbSchema);
+if (extraSchema) {
+  if (Array.isArray(extraSchema)) {
+    allSchemas.push(...extraSchema);
+  } else {
+    allSchemas.push(extraSchema);
+  }
+}
 ---
 
 <!doctype html>
@@ -79,7 +104,9 @@ const localBusinessSchema = {
     />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    {allSchemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body>
     <a href="#main" class="skip-link">Przejdź do treści</a>

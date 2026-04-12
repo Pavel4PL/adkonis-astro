@@ -6,11 +6,48 @@ import SectionHeading from '../components/SectionHeading.astro';
 import asortyment from '../assets/images/asortyment.jpg';
 import zoltko from '../assets/images/zoltko.jpg';
 import kurnik from '../assets/images/kurnik.jpg';
+
+const breadcrumbs = [
+  { name: 'Strona główna', url: '/' },
+  { name: 'Produkty', url: '/produkty' },
+];
+
+const eggClasses = [
+  { name: 'S', weight: 'poniżej 53 g', desc: 'Idealne do drobnego wypieku domowego i przekąsek.' },
+  { name: 'M', weight: '53–63 g', desc: 'Najpopularniejsza klasa w polskich kuchniach.' },
+  { name: 'L', weight: '63–73 g', desc: 'Większe jajka z bogatszym żółtkiem dla piekarni i cukierni.' },
+  { name: 'XL', weight: 'powyżej 73 g', desc: 'Klasa premium o najwyższej wadze do gastronomii i przemysłu.' },
+];
+
+const productSchemas = eggClasses.map((c) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `Jaja kurze klasy ${c.name}`,
+  description: `${c.desc} Waga: ${c.weight}.`,
+  brand: {
+    '@type': 'Brand',
+    name: 'Fermy Kur Adkonis',
+  },
+  category: 'Jaja kurze',
+  image: `https://adkonis.pl/images/klasa-${c.name.toLowerCase()}.jpg`,
+  manufacturer: {
+    '@type': 'Organization',
+    name: 'Fermy Kur Adkonis',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Miastko',
+      addressRegion: 'Pomorskie',
+      addressCountry: 'PL',
+    },
+  },
+}));
 ---
 
 <Layout
   title="Nasze Produkty — Jaja Kurze Adkonis"
   description="Jaja kurze klasy S, M, L, XL od Fermy Kur Adkonis. Sprawdź nasz asortyment i poznaj nasze standardy jakości, etyczne podejście i transparentność produkcji."
+  breadcrumbs={breadcrumbs}
+  extraSchema={productSchemas}
 >
   <!-- Hero Produkty -->
   <section class="products-hero">

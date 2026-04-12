@@ -3,13 +3,27 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import StatCard from '../components/StatCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
 import heroFarm from '../assets/images/hero-farm.jpg';
 import rodzina from '../assets/images/rodzina.jpg';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Fermy Kur Adkonis',
+  url: 'https://adkonis.pl',
+  inLanguage: 'pl-PL',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Fermy Kur Adkonis',
+  },
+};
 ---
 
 <Layout
   title="Fermy Kur Adkonis — Największy producent jaj na Pomorzu od 1971"
   description="Fermy Kur Adkonis — 240 tys. niosek, własna mieszalnia pasz, zintegrowana produkcja jaj kurzych. Tradycja od 1971 r. Dostawy na 14 trasach w całym regionie."
+  extraSchema={websiteSchema}
 >
   <!-- Hero -->
   <section class="hero">
@@ -34,6 +48,7 @@ import rodzina from '../assets/images/rodzina.jpg';
           widths={[400, 800, 1200]}
           sizes="(max-width: 768px) 100vw, 50vw"
           loading="eager"
+          fetchpriority="high"
           class="img-card"
         />
       </div>
@@ -89,13 +104,13 @@ import rodzina from '../assets/images/rodzina.jpg';
       />
       <div class="dual-cta__grid">
         <div class="dual-cta__card">
-          <div class="dual-cta__icon">🏢</div>
+          <div class="dual-cta__icon"><Icon name="building" size={40} /></div>
           <h3>Dla Biznesu</h3>
           <p>Hurtowe dostawy jaj kurzych dla piekarni, sieci handlowych, gastronomii i przemysłu spożywczego. Własna flota, 14 tras, certyfikaty GMP+ i HACCP.</p>
           <a href="/b2b" class="btn btn-primary">Oferta Hurtowa</a>
         </div>
         <div class="dual-cta__card">
-          <div class="dual-cta__icon">🛒</div>
+          <div class="dual-cta__icon"><Icon name="basket" size={40} /></div>
           <h3>Dla Konsumentów</h3>
           <p>Jaja kurze najwyższej jakości w klasach S, M, L i XL. Produkowane z troską o dobrostan zwierząt i transparentność procesu.</p>
           <a href="/produkty" class="btn btn-outline">Nasze Produkty</a>
@@ -206,8 +221,15 @@ import rodzina from '../assets/images/rodzina.jpg';
   }
 
   .dual-cta__icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
   }
 
   .dual-cta__card h3 {
