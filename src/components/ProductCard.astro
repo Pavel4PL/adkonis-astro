@@ -13,11 +13,12 @@ interface Props {
 
 const { name, weightRange, description } = Astro.props;
 
+// Files were swapped — symmetric remap: S↔XL and M↔L
 const imageMap = {
-  S: klasaS,
-  M: klasaM,
-  L: klasaL,
-  XL: klasaXL,
+  S: klasaXL,
+  M: klasaL,
+  L: klasaM,
+  XL: klasaS,
 };
 
 const image = imageMap[name];
